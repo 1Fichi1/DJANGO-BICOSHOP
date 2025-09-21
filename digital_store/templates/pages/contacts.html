@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+{% block title %}Контакты - РадиоМастер{% endblock %}
+{% block content %}
+<style>
+    .contacts-container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .page-header h1 {
+        font-size: 32px;
+        color: #031319;
+        text-align: center;
+    }
+    .contacts-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    .contact-info, .contact-form {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+    }
+    .contact-info h2, .contact-form h2 {
+        font-size: 24px;
+        color: #031319;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #031319;
+        padding-bottom: 5px;
+    }
+    .contact-info p {
+        font-size: 16px;
+        color: #333;
+        margin: 10px 0;
+    }
+    .contact-form form {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+    }
+    .contact-form input, .contact-form textarea {
+        padding: 12px;
+        font-size: 16px;
+        border: 1px solid #ddd;
+        border-radius: 6px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .contact-form input:focus, .contact-form textarea:focus {
+        border-color: #031319;
+        box-shadow: 0 0 8px rgba(3, 19, 25, 0.2);
+        outline: none;
+    }
+    .contact-form textarea {
+        resize: vertical;
+        min-height: 100px;
+    }
+    .contact-form button {
+        padding: 12px;
+        background-color: #031319;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+    .contact-form button:hover {
+        background-color: #031319;
+    }
+    .alert {
+        padding: 10px;
+        margin-bottom: 15px;
+        border-radius: 4px;
+    }
+    .alert-success {
+        background-color: #d4edda;
+        color: #155724;
+    }
+    .alert-error {
+        background-color: #f8d7da;
+        color: #721c24;
+    }
+    .map-placeholder {
+        margin-top: 30px;
+        height: 200px;
+        background-color: #e0e0e0;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #7f8c8d;
+        font-size: 16px;
+    }
+    @media (max-width: 768px) {
+        .contacts-container {
+            margin: 20px 10px;
+            padding: 15px;
+        }
+        .contacts-content {
+            grid-template-columns: 1fr;
+        }
+        .page-header h1 {
+            font-size: 28px;
+        }
+        .contact-info, .contact-form {
+            padding: 15px;
+        }
+        .contact-form input, .contact-form textarea {
+            font-size: 14px;
+        }
+        .contact-form button {
+            font-size: 14px;
+        }
+    }
+</style>
+
+<div class="contacts-container">
+    <div class="page-header">
+        <h1>Контакты</h1>
+    </div>
+    <div class="contacts-content">
+        <div class="contact-info">
+            <h2>Свяжитесь с нами</h2>
+            <p>г. Москва, ул. Радиотехническая, д. 15, офис 201</p>
+            <p>+7 (495) 234-56-78</p>
+            <p>info@radiomaster.ru</p>
+            <p>Пн-Пт: 09:00 - 19:00, Сб: 10:00 - 16:00, Вс: выходной</p>
+        </div>
+        <div class="contact-form">
+            <h2>Напишите нам</h2>
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ message.tags }}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+            <form action="{% url 'contacts_view' %}" method="POST">
+                {% csrf_token %}
+                <input type="text" name="name" placeholder="Ваше имя" required>
+                <input type="email" name="email" placeholder="Ваш email" required>
+                <textarea name="message" placeholder="Ваше сообщение" required></textarea>
+                <button type="submit">Отправить</button>
+            </form>
+        </div>
+    </div>
+    <div class="map-container">
+        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A1234567890abcdef&amp;source=constructor" width="100%" height="300" frameborder="0"></iframe>
+    </div>
+</div>
+{% endblock %}

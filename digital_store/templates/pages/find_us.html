@@ -1,0 +1,109 @@
+{% extends 'base.html' %}
+{% block title %}Как нас найти - РадиоМастер{% endblock %}
+{% block content %}
+<style>
+    .find-us-container {
+        max-width: 1000px;
+        margin: 30px auto;
+        padding: 20px;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #ffffff;
+        border-radius: 8px;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+    .page-header {
+        text-align: center;
+        margin-bottom: 40px;
+    }
+    .page-header h1 {
+        font-size: 32px;
+        color: #031319;
+        text-align: center;
+    }
+    .find-us-content {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 30px;
+    }
+    .location-info, .transport-info {
+        padding: 20px;
+        border-radius: 8px;
+        background-color: #f9f9f9;
+    }
+    .location-info h2, .transport-info h2 {
+        font-size: 24px;
+        color: #031319;
+        margin-bottom: 20px;
+        border-bottom: 2px solid #031319;
+        padding-bottom: 5px;
+    }
+    .location-info p, .transport-info p {
+        font-size: 16px;
+        color: #333;
+        margin: 10px 0;
+    }
+    .map-container {
+        margin-top: 30px;
+        height: 300px;
+        background-color: #e0e0e0;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #7f8c8d;
+        font-size: 16px;
+    }
+    .contact-link {
+        color: #031319;
+        text-decoration: none;
+    }
+    .contact-link:hover {
+        color: #031319;
+        text-decoration: underline;
+    }
+    @media (max-width: 768px) {
+        .find-us-container {
+            margin: 20px 10px;
+            padding: 15px;
+        }
+        .find-us-content {
+            grid-template-columns: 1fr;
+        }
+        .page-header h1 {
+            font-size: 28px;
+        }
+        .location-info, .transport-info {
+            padding: 15px;
+        }
+        .map-container {
+            height: 200px;
+        }
+    }
+</style>
+
+<div class="find-us-container">
+    <div class="page-header">
+        <h1>Как нас найти</h1>
+    </div>
+    <div class="find-us-content">
+        <div class="location-info">
+            <h2>Наш адрес</h2>
+            <p>г. Москва, ул. Электронная, д. 42, корпус 3, офис 15</p>
+            <p>Ориентир: рядом с ТЦ "Электрон", вход через арку</p>
+            <p>Парковка: платная парковка, первые 30 минут бесплатно</p>
+            <p>Телефон: <a href="tel:+74951234567" class="contact-link">+7 (495) 123-45-67</a></p>
+            <p>Email: <a href="mailto:shop@radiomaster.ru" class="contact-link">shop@radiomaster.ru</a></p>
+        </div>
+        <div class="transport-info">
+            <h2>Как добраться</h2>
+            <p>Метро: станция «Электрозаводская» (синяя линия), выход №1, 7 минут пешком</p>
+            <p>Автобус: остановка «Электронная», маршруты 22, 35, 47, 89</p>
+            <p>На машине: от ТТК по ул. Электронная, поворот налево после светофора</p>
+            <p>Пешком: от метро Электрозаводская около 7 минут по ул. Электронная</p>
+        </div>
+    </div>
+    <div class="map-container">
+        <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3A1234567890abcdef&amp;source=constructor" width="100%" height="300" frameborder="0"></iframe>
+    </div>
+</div>
+{% endblock %}
